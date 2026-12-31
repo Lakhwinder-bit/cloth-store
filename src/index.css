@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply font-sans bg-white text-[#0E0E0E] overflow-x-hidden;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  button, a {
+    @apply focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0E0E0E] focus-visible:ring-offset-1;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar while preserving horizontal scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Crisp editorial skeleton shimmer */
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, #F0EEEA 25%, #E6E3DD 50%, #F0EEEA 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Subtle hairline border */
+  .hairline {
+    border-color: #E5E3DE;
+  }
+}
+
+/* Custom subtle scrollbar on desktop */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F6F5F2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C9C5BD;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0E0E0E;
+  }
+}
+
+/* Touch swipe snap carousel helper */
+.snap-x-mandatory {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-start {
+  scroll-snap-align: start;
+}
+.snap-center {
+  scroll-snap-align: center;
+}
