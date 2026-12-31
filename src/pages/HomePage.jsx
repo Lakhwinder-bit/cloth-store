@@ -1,15 +1,30 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Truck, RefreshCw, ShieldCheck, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
-import { HERO_SLIDES, CATEGORIES, PRODUCTS, COLLECTIONS, BRAND_IMAGES } from '../data/mockData';
-import ProductGrid from '../components/product/ProductGrid';
-import CategoryCard from '../components/product/CategoryCard';
-import Button from '../components/ui/Button';
-import { useStore } from '../context/StoreContext';
-import { formatPrice } from '../utils/formatters';
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Leaf, Feather, Shirt } from "lucide-react";
+import {
+  ArrowRight,
+  Truck,
+  RefreshCw,
+  ShieldCheck,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import {
+  HERO_SLIDES,
+  CATEGORIES,
+  PRODUCTS,
+  COLLECTIONS,
+  BRAND_IMAGES,
+} from "../data/mockData";
+import ProductGrid from "../components/product/ProductGrid";
+import CategoryCard from "../components/product/CategoryCard";
+import Button from "../components/ui/Button";
+import { useStore } from "../context/StoreContext";
+import { formatPrice } from "../utils/formatters";
 
-function SectionHeader({ eyebrow, title, linkTo, linkLabel = 'View All' }) {
+function SectionHeader({ eyebrow, title, linkTo, linkLabel = "View All" }) {
   return (
     <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
       <div>
@@ -44,7 +59,7 @@ const fadeUp = {
 
 export default function HomePage() {
   const [heroIdx, setHeroIdx] = useState(0);
-  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterEmail, setNewsletterEmail] = useState("");
   const { showToast, addToCart } = useStore();
 
   useEffect(() => {
@@ -62,12 +77,12 @@ export default function HomePage() {
 
   const handleNewsletter = (e) => {
     e.preventDefault();
-    if (!newsletterEmail.includes('@')) {
-      showToast('Enter a valid email address');
+    if (!newsletterEmail.includes("@")) {
+      showToast("Enter a valid email address");
       return;
     }
-    showToast('Subscribed! Code ARKIV10 unlocked for 10% off.');
-    setNewsletterEmail('');
+    showToast("Subscribed! Code ARKIV10 unlocked for 10% off.");
+    setNewsletterEmail("");
   };
 
   return (
@@ -133,13 +148,17 @@ export default function HomePage() {
           </motion.div>
 
           {/* Slider Controls */}
-          <div className="absolute right-4 sm:right-6 lg:right-10 bottom-12 sm:bottom-16 lg:bottom-20 flex items-center gap-2">
+          <div className="absolute hidden right-4 sm:right-6 lg:right-10 bottom-12 sm:bottom-16 lg:bottom-20 sm:flex items-center gap-2">
             <span className="hidden sm:inline text-[11px] font-mono text-white/75 mr-2">
               0{heroIdx + 1} / 0{HERO_SLIDES.length}
             </span>
             <button
               type="button"
-              onClick={() => setHeroIdx((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+              onClick={() =>
+                setHeroIdx(
+                  (p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
+                )
+              }
               aria-label="Previous slide"
               className="h-9 w-9 border border-white/40 bg-black/25 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-[#0E0E0E] transition-colors"
             >
@@ -156,19 +175,38 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       {/* 2. BRAND VALUES STRIP */}
-      <section className="border-b border-[#E5E3DE] bg-[#F6F5F2]">
+      {/* <section className="border-b border-[#E5E3DE] bg-[#F6F5F2]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[
-              { icon: Layers, title: '280–440GSM Heavyweight', desc: 'Custom-milled combed cotton' },
-              { icon: Truck, title: 'Free Express Shipping', desc: 'On all orders above ₹1,999' },
-              { icon: RefreshCw, title: '14-Day Easy Exchange', desc: 'Instant doorstep size swap' },
-              { icon: ShieldCheck, title: 'Verified Quality Check', desc: 'Pre-shrunk & enzyme washed' },
+              {
+                icon: Layers,
+                title: "280–440GSM Heavyweight",
+                desc: "Custom-milled combed cotton",
+              },
+              {
+                icon: Truck,
+                title: "Free Express Shipping",
+                desc: "On all orders above ₹1,999",
+              },
+              {
+                icon: RefreshCw,
+                title: "14-Day Easy Exchange",
+                desc: "Instant doorstep size swap",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Verified Quality Check",
+                desc: "Pre-shrunk & enzyme washed",
+              },
             ].map(({ icon: Icon, title, desc }) => (
               <div key={title} className="flex items-start gap-3">
-                <Icon size={18} strokeWidth={1.6} className="text-[#0E0E0E] shrink-0 mt-0.5" />
+                <Icon
+                  size={18}
+                  strokeWidth={1.6}
+                  className="text-[#0E0E0E] shrink-0 mt-0.5"
+                />
                 <div>
                   <p className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E]">
                     {title}
@@ -179,10 +217,12 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
-
+      </section> */}
       {/* 3. SHOP BY CATEGORY */}
-      <motion.section {...fadeUp} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16 lg:py-20">
+      <motion.section
+        {...fadeUp}
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16 lg:py-20"
+      >
         <SectionHeader
           eyebrow="Browse Uniforms"
           title="Shop By Category"
@@ -196,9 +236,11 @@ export default function HomePage() {
           ))}
         </div>
       </motion.section>
-
       {/* 4. NEW ARRIVALS */}
-      <motion.section {...fadeUp} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20">
+      <motion.section
+        {...fadeUp}
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20"
+      >
         <SectionHeader
           eyebrow="Drop 04 — Just Landed"
           title="New Arrivals"
@@ -207,7 +249,6 @@ export default function HomePage() {
         />
         <ProductGrid products={newArrivals} />
       </motion.section>
-
       {/* 5. PROMOTIONAL COLLECTION BANNERS */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
@@ -247,9 +288,11 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
       {/* 6. TRENDING NOW */}
-      <motion.section {...fadeUp} className="bg-[#F6F5F2] border-y border-[#E5E3DE] py-14 sm:py-20">
+      <motion.section
+        {...fadeUp}
+        className="bg-[#F6F5F2] border-y border-[#E5E3DE] py-14 sm:py-20"
+      >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <SectionHeader
             eyebrow="Most Wanted This Week"
@@ -260,56 +303,98 @@ export default function HomePage() {
           <ProductGrid products={trending} />
         </div>
       </motion.section>
-
       {/* 7. FEATURED COLLECTION SPOTLIGHT */}
-      <motion.section {...fadeUp} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E5E3DE] bg-white">
-          <div className="lg:col-span-6 aspect-[4/5] lg:aspect-auto lg:min-h-[540px] bg-[#ECEAE6] overflow-hidden">
+      <motion.section
+        {...fadeUp}
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E5E3DE] bg-white overflow-hidden">
+          {/* LEFT - MODEL IMAGE */}
+          <div className="lg:col-span-5 aspect-[4/5] lg:aspect-auto lg:min-h-[600px] bg-[#ECEAE6] overflow-hidden">
             <img
-              src={BRAND_IMAGES.modelMen}
-              alt="Monolith featured silhouette"
+              src="public/images/bycollection.png"
+              alt="ARKIV Essential Cotton T-Shirt"
               loading="lazy"
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-center"
             />
           </div>
-          <div className="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-center">
-            <p className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#A64B2A] mb-3">
-              Featured Silhouette / 01
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.02em] leading-[1.02]">
-              {spotlightProduct.name}
-            </h2>
-            <p className="text-sm text-[#525252] mt-4 leading-relaxed max-w-lg">
-              {spotlightProduct.description}
+
+          {/* RIGHT - STATIC CONTENT */}
+          <div className="lg:col-span-7 p-6 sm:p-10 lg:p-14 flex flex-col justify-center">
+            <p className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#A64B2A] mb-4">
+              THE ARKIV ESSENTIAL
             </p>
 
-            {/* Technical spec pills */}
-            <div className="grid grid-cols-3 gap-3 my-7 py-5 border-y border-[#E5E3DE]">
-              <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#737373]">Weight</p>
-                <p className="font-display text-base font-bold mt-1">{spotlightProduct.gsm}</p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight leading-[1.05]">
+              Essential Cotton T-Shirt
+            </h2>
+
+            <p className="text-base sm:text-lg font-medium text-[#333] mt-4">
+              Comfort, Fit and Durability — Made for Everyday Wear.
+            </p>
+
+            <p className="text-sm text-[#737373] mt-4 leading-7 max-w-xl">
+              Discover everyday comfort with our premium cotton T-shirts. Soft,
+              breathable and lightweight fabric meets a clean, structured fit
+              designed to keep you comfortable throughout the day.
+            </p>
+
+            {/* PRODUCT FEATURES */}
+            <div className="grid grid-cols-3 gap-3 sm:gap-5 mt-8 mb-8">
+              <div className="text-center px-1">
+                <div className="w-12 h-12 mx-auto flex items-center justify-center bg-[#F5F5F3] rounded-lg">
+                  <Leaf size={23} strokeWidth={1.5} />
+                </div>
+
+                <h3 className="text-xs sm:text-sm font-bold mt-3">
+                  Premium Cotton
+                </h3>
+
+                <p className="text-[10px] sm:text-xs text-[#777] mt-2 leading-relaxed">
+                  Soft, breathable and skin-friendly
+                </p>
               </div>
-              <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#737373]">Fit</p>
-                <p className="font-display text-base font-bold mt-1">Boxy</p>
+
+              <div className="text-center px-1 border-x border-[#E5E3DE]">
+                <div className="w-12 h-12 mx-auto flex items-center justify-center bg-[#F5F5F3] rounded-lg">
+                  <Feather size={23} strokeWidth={1.5} />
+                </div>
+
+                <h3 className="text-xs sm:text-sm font-bold mt-3">
+                  Lightweight
+                </h3>
+
+                <p className="text-[10px] sm:text-xs text-[#777] mt-2 leading-relaxed">
+                  Easy and comfortable all day
+                </p>
               </div>
-              <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#737373]">Price</p>
-                <p className="font-display text-base font-bold mt-1">{formatPrice(spotlightProduct.price)}</p>
+
+              <div className="text-center px-1">
+                <div className="w-12 h-12 mx-auto flex items-center justify-center bg-[#F5F5F3] rounded-lg">
+                  <Shirt size={23} strokeWidth={1.5} />
+                </div>
+
+                <h3 className="text-xs sm:text-sm font-bold mt-3">
+                  Ribbed Crew Neck
+                </h3>
+
+                <p className="text-[10px] sm:text-xs text-[#777] mt-2 leading-relaxed">
+                  Structured neckline that holds shape
+                </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={() => addToCart(spotlightProduct, { size: 'L', openDrawer: true })}
-              >
-                Quick Add — Size L
-              </Button>
-              <Link to={`/product/${spotlightProduct.slug}`}>
+            {/* STATIC BUTTONS */}
+            <div className="flex flex-wrap gap-3 mt-7">
+              <Link to="/shop">
+                <Button variant="primary" size="lg">
+                  SHOP NOW →
+                </Button>
+              </Link>
+
+              <Link to="/about">
                 <Button variant="outline" size="lg">
-                  View Details
+                  DISCOVER ARKIV
                 </Button>
               </Link>
             </div>
@@ -318,7 +403,10 @@ export default function HomePage() {
       </motion.section>
 
       {/* 8. BEST SELLERS */}
-      <motion.section {...fadeUp} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20">
+      <motion.section
+        {...fadeUp}
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20"
+      >
         <SectionHeader
           eyebrow="Community Favorites"
           title="Best Sellers"
@@ -327,32 +415,47 @@ export default function HomePage() {
         />
         <ProductGrid products={bestSellers} />
       </motion.section>
-
       {/* 9. BRAND STORY SECTION */}
       <section className="bg-[#0E0E0E] text-white">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 p-8 sm:p-12 lg:p-20 flex flex-col justify-center">
             <p className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#C2B59F] mb-4">
-              The ARKIV Ethos
+              THE ARKIV PHILOSOPHY
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.98] tracking-[-0.02em]">
-              Heavyweight.<br />Unapologetic.<br />Built To Outlast.
+              SIMPLE STYLE.
+              <br />
+              EVERYDAY COMFORT.
             </h2>
             <p className="text-sm sm:text-[15px] text-white/70 mt-6 leading-relaxed max-w-md">
-              We started ARKIV to solve one frustration in Indian streetwear: thin fabrics disguised as luxury drops. Every silhouette we cut begins with custom-milled cotton between 240 and 440 GSM, reinforced stitching, and enzyme washes engineered to age gracefully.
+              We believe great everyday fashion doesn't need to be complicated
+              or expensive. ARKIV brings together comfortable fabrics, timeless
+              designs and effortless everyday style.
             </p>
             <div className="grid grid-cols-3 gap-6 mt-8 pt-8 border-t border-white/15 max-w-md">
               <div>
-                <p className="font-display text-2xl sm:text-3xl font-bold">440</p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/55 mt-1">Peak GSM</p>
+                <p className="font-display text-2xl sm:text-3xl font-bold">
+                  440
+                </p>
+                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/55 mt-1">
+                  Peak GSM
+                </p>
               </div>
               <div>
-                <p className="font-display text-2xl sm:text-3xl font-bold">150</p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/55 mt-1">Small Batches</p>
+                <p className="font-display text-2xl sm:text-3xl font-bold">
+                  150
+                </p>
+                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/55 mt-1">
+                  Small Batches
+                </p>
               </div>
               <div>
-                <p className="font-display text-2xl sm:text-3xl font-bold">4.8</p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/55 mt-1">Avg Rating</p>
+                <p className="font-display text-2xl sm:text-3xl font-bold">
+                  4.8
+                </p>
+                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/55 mt-1">
+                  Avg Rating
+                </p>
               </div>
             </div>
             <div className="mt-8">
@@ -366,7 +469,7 @@ export default function HomePage() {
           </div>
           <div className="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:min-h-[560px] overflow-hidden bg-[#1A1A1A]">
             <img
-              src={BRAND_IMAGES.modelHigh}
+              src="public/images/storyImage.png"
               alt="ARKIV studio streetwear campaign"
               loading="lazy"
               className="w-full h-full object-cover object-center opacity-95"
@@ -374,7 +477,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       {/* 10. NEWSLETTER SUBSCRIPTION */}
       <section className="bg-[#F6F5F2] border-b border-[#E5E3DE] py-16 sm:py-20">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
@@ -385,9 +487,13 @@ export default function HomePage() {
             Early Access To Every Drop
           </h2>
           <p className="text-sm text-[#525252] mt-3 max-w-md mx-auto">
-            Join 18,000+ members receiving private restock alerts, numbered capsule drops, and 10% off your first order.
+            Join 18,000+ members receiving private restock alerts, numbered
+            capsule drops, and 10% off your first order.
           </p>
-          <form onSubmit={handleNewsletter} className="mt-7 flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto">
+          <form
+            onSubmit={handleNewsletter}
+            className="mt-7 flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto"
+          >
             <input
               type="email"
               value={newsletterEmail}
