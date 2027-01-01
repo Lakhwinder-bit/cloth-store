@@ -1,9 +1,9 @@
 // Curated verified fashion photography from Unsplash
 const IMG = {
-  GirlCollection: "public/images/whiteGircolection.png",
-  girlBlackTsirtclooaction: "public/images/girlBlackCollction.png",
-  ManCollection: "public/images/manCollection.png",
-  manJacketCollction: "public/images/bycollection.png",
+  GirlCollection: "/images/whiteGircolection.png",
+  girlBlackTsirtclooaction: "/images/girlBlackCollction.png",
+  ManCollection: "/images/manCollection.png",
+  manJacketCollction: "/images/bycollection.png",
   hoodieStreet:
     "https://images.unsplash.com/photo-1571867424485-369464ed33cc?auto=format&fit=crop&w=1000&q=85",
   sweatshirtStudio:
@@ -33,13 +33,13 @@ const IMG = {
     "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85",
   modelHigh:
     "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85",
-  lookbookSet: "public/images/girlwithjacket.png",
-  MutiGirlHomePage: "public/images/multiGirls.png",
-  GirlResposive: "public/images/second-resposive-girl.png",
-  manJacketHomePage: "public/images/manWithjacket.png",
-  manResposiveImage: "public/images/boy-ressive.png",
-  resposiveJacketman: "public/images/resposve-jeen-jacket-boy.png",
-  Homepagejacketman: "public/images/withJacketboy.png",
+  lookbookSet: "/images/girlwithjacket.png",
+  MutiGirlHomePage: "/images/multiGirls.png",
+  GirlResposive: "/images/second-resposive-girl.png",
+  manJacketHomePage: "/images/manWithjacket.png",
+  manResposiveImage: "/images/boy-ressive.png",
+  resposiveJacketman: "/images/resposve-jeen-jacket-boy.png",
+  Homepagejacketman: "/images/withJacketboy.png",
   editorialTee:
     "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=85",
   cap: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1000&q=85",
